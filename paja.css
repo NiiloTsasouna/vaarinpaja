@@ -8,3 +8,35 @@ svg{overflow:hidden}.info{position:static;z-index:1}.art{mask-image:linear-gradi
 @media(min-width:741px){.scene{mask-image:linear-gradient(to right,transparent 6%,black 16%)}}
 @media(max-width:740px){.scene{width:113%;margin-left:-13%}}
 .sprig{clip-path:polygon(24% 0,100% 0,100% 100%,0 100%,0 70%,24% 60%)}
+
+/* Etusivu: käytä selaimen työkaluriveiltä jäävää korkeutta. */
+@media (min-width:741px) {
+  body:has(.hero){min-height:100dvh}
+  main:has(.hero){flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+  .lead h1{font-size:min(9vw,130px)}
+  .lead p{font-size:clamp(15px,1.9vw,28px)}
+  .sprig,.leaf{mix-blend-mode:multiply}
+}
+@media (min-width:741px) and (orientation:landscape) {
+  body:has(.hero) .bar{max-width:min(1448px, max(940px,145dvh))}
+  body:has(.hero) .logo{max-width:max(218px,38dvh)}
+  body:has(.hero) nav{font-size:clamp(16px,2.6dvh,23px)}
+  body:has(.hero) footer .bar{padding-block:max(8px,1.1dvh);font-size:16px}
+  main:has(.hero){width:min(100%,1448px,max(708px,130dvh));container-type:inline-size}
+  .hero{min-height:37.5cqw}
+  .lead h1{font-size:9cqw}
+  .lead p{font-size:max(15px,1.9cqw);margin:1em 0}
+  .cta{font-size:max(16px,2cqw)}
+  .heading{font-size:4.5cqw;margin:.12em auto .2em}
+  .cards{padding-bottom:1.35cqw}
+  .info h3{font-size:3.25cqw}
+  .info p,.info a{font-size:max(15px,1.75cqw)}
+}
+@media (min-width:741px) and (orientation:portrait) {
+  .cards{flex-direction:column;gap:2dvh;padding:0 0 2dvh}
+  .card{width:clamp(43%,calc(120dvh - 68vw - 85px),91%);container-type:inline-size;border-radius:3vw}
+  .info h3{font-size:6.8cqw}
+  .info p,.info a{font-size:max(16px,3.8cqw)}
+  .heading{font-size:5.7vw;margin:.25em auto .38em}
+  body:has(.hero) footer .bar{padding-block:12px}
+}
