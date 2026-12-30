@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --petrol: #061d25;
+  --panel: #0c303a;
+  --turquoise: #6be3d4;
+  --gold: #ffd17d;
+  --text: #edf5f5;
+  font: 100%/1.6 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--petrol);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+main { width: min(100% - 2rem, 56rem); margin: 0 auto; padding: 1.25rem 0 2rem; }
+article + article { margin-top: 3rem; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+a { color: var(--turquoise); overflow-wrap: anywhere; text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+nav a { padding: .3rem .55rem; }
+nav a[aria-current] { color: var(--gold); font-weight: 700; }
+header {
+  margin: .8rem 0 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1.25rem;
+  border: 1px solid #34717a;
+  background: linear-gradient(90deg, #061d25f7, #061d25de 60%, #061d25a8),
+              url("assets/rahoituslaskuri-tausta.png") center 72% / cover, var(--panel);
+}
+.hero { display: flex; gap: 1.15rem; align-items: center; flex-wrap: wrap; }
+.hero > div { flex: 1 1 15rem; min-width: 0; }
+.hero img { border-radius: 22%; }
+.hero p { margin: .5rem 0 0; }
+.hero .product { color: var(--turquoise); margin: 0 0 .25rem; }
+.pages { margin-top: 1.15rem; }
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1 { margin: 0; color: var(--gold); font-size: clamp(1.7rem, 5vw, 2.7rem); }
+h2 { margin: 0 0 .85rem; color: var(--gold); font-size: 1.35rem; }
+h3 { margin: 1.25rem 0 .35rem; color: var(--turquoise); }
+.panel { padding: clamp(1rem, 4vw, 1.65rem); margin: 1rem 0; border-radius: 1rem; background: var(--panel); }
+.panel p { max-width: 70ch; margin: .45rem 0 .9rem; }
+.panel p:last-child { margin-bottom: 0; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem 1.5rem; margin: 0; padding-left: 1.25rem; }
+.features li::marker { color: var(--gold); }
+details + details { border-top: 1px solid #34717a; }
+summary { padding: .55rem 0; color: var(--turquoise); cursor: pointer; }
+footer { margin-top: 1.5rem; }
