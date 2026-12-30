@@ -1,8 +1,42 @@
 <!doctype html>
-<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vaarin lintukoulu · Vaarin paja</title><meta name="description" content="Seitsemän retkipaikkaa, 31 lintulajia ja kaksi leikkipaikkaa kirjaimille ja luvuille."><link rel="stylesheet" href="paja.css"></head>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vaarin lintukoulu · Vaarin paja</title><meta name="description" content="Seitsemän retkipaikkaa, 31 lintulajia ja kaksi leikkipaikkaa kirjaimille ja luvuille."><link rel="stylesheet" href="paja.css"><style>
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.4rem 0 2rem;clear:both}
+.shots a{overflow:hidden;text-decoration:none;border:1px solid var(--edge);border-radius:16px;background:#fff2d6;box-shadow:0 3px 7px #53270917}
+.shots a:first-child img{aspect-ratio:4/3;object-fit:contain;background:#13291f}
+.shots img{display:block;width:100%;height:auto}
+.shots span{display:flex;align-items:center;justify-content:space-between;padding:.55rem .95rem;color:var(--ink);font:700 1.24rem Georgia,serif}
+.shots svg{width:22px}
+.shots a:hover span{background:#ffdf9a}
+#photo{border:0;border-radius:12px;padding:0;max-width:96vw;max-height:97dvh;color:#fff9ee;background:#173624}
+#photo::backdrop{background:#0b1c12e8}
+#photo img{display:block;max-width:96vw;max-height:calc(96dvh - 60px);margin:auto}
+#photo form{display:flex;align-items:center;justify-content:space-between;padding:5px 9px 5px 15px}
+#photo button{font:inherit;background:#fff2d6;color:#173624;border:0;border-radius:24px;padding:4px 14px;min-height:44px;cursor:pointer}
+@media(max-width:620px){.shots{grid-template-columns:1fr;gap:1rem}}
+</style></head>
 <body><a class="skip" href="#sisalto">Siirry sisältöön</a><header><div class="bar"><a class="logo" href="index.html" aria-label="Vaarin paja, etusivu"><div class="mark"><svg viewBox="36 0 470 98" width="470" height="98" role="img" aria-label="Vaarin paja"><image width="1448" height="1086" href="assets/paja.webp"/></svg></div></a><nav aria-label="Päävalikko"><a href="index.html">Etusivu</a><a href="sovellukset.html" aria-current="page">Sovellukset</a><a href="tuki.html">Tuki</a><a href="tietosuoja.html">Tietosuoja</a></nav></div></header>
 <main id="sisalto"><article class="article"><div class="art"><svg viewBox="37 743 394 266" width="394" height="266" role="img" aria-label="Talitiainen kiikareilla lintutornin luona"><image width="1448" height="1086" href="assets/paja.webp"/></svg></div><h1>Vaarin lintukoulu</h1><p class="intro">Kuuluiko tuolta käki? Ota kiikarit ja lähde Vaarin ja Töyhdön mukaan!</p><p>Suomenkielinen iPad-peli noin 5–8-vuotiaille. Lapsi voi kuunnella tehtävät ja vastausvaihtoehdot lukematta sanaakaan.</p><hr>
 <p class="callout"><strong>Testauksessa.</strong> Ensimmäinen versio on tarkoitus julkaista maksuttomana. Peliä ei vielä saa App Storesta.</p>
+<div class="shots"><a href="assets/punarinta.webp" aria-label="Suurenna kuva – Linturetkelle"><img width="1536" height="972" src="assets/punarinta.webp" alt="Puronvarrella Vaari katsoo punarintaa, joka näkyy suurena kiikareissa."><span>Linturetkelle <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M10 6v8M6 10h8"/></svg></span></a>
+<a href="assets/kapytikka.webp" aria-label="Suurenna kuva – Oma lintukirja"><img width="1200" height="900" src="assets/kapytikka.webp" alt="Avoin lintukirja, jonka vasemmalla sivulla on käpytikka ja oikealla Vaari ja Töyhtö."><span>Oma lintukirja <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M10 6v8M6 10h8"/></svg></span></a>
+<a href="assets/harakka.webp" aria-label="Suurenna kuva – Kirjainpaja"><img width="1288" height="966" src="assets/harakka.webp" alt="Kirjainpajan taululla lukee HARAKKA. Vieressä on harakan kuva."><span>Kirjainpaja <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M10 6v8M6 10h8"/></svg></span></a>
+<a href="assets/laskumetsa.webp" aria-label="Suurenna kuva – Laskumetsä"><img width="1288" height="966" src="assets/laskumetsa.webp" alt="Neljä talitiaista koivunoksalla. Lapsi voi valita vastauksen 4, 2 tai 5 ja kuunnella luvut kaiuttimista."><span>Laskumetsä <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M10 6v8M6 10h8"/></svg></span></a></div>
+<dialog id="photo" aria-labelledby="caption"><form method="dialog"><strong id="caption"></strong><button autofocus>Sulje ×</button></form><img alt=""></dialog>
+<script>
+const photo=document.querySelector('#photo');
+if(photo.showModal){
+ document.querySelectorAll('.shots a').forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const img=photo.querySelector('img');
+  img.src=link.href;
+  img.alt=link.querySelector('img').alt;
+  photo.querySelector('strong').textContent=link.textContent.trim();
+  photo.showModal();
+ }));
+ photo.addEventListener('click',e=>{if(e.target===photo||e.target.tagName==='IMG')photo.close()});
+}
+</script>
 <h2>Linturetkelle</h2><p>Valitse kartalta yksi seitsemästä retkipaikasta tai lähde valmiille kierrokselle. Kiikareissa näkyy oikea lintukuva. Kuuntele vaihtoehdot ja arvaa, kuka siellä puuhailee.</p>
 <h2>Oma lintukirja</h2><p>Jokainen tunnistettu laji saa paikan omassa kirjassa. Löydettävänä on 31 lintulajia. Kuvasta pääset tutustumaan lintuun ja kuuntelemaan sen ääntä.</p>
 <h2>Kirjainpaja</h2><p>Millä varis alkaa? Rakenna linnun nimi tavuista, etsi kadonnut kirjain tai nappaa Vaari kiinni hassuttelusta.</p>
