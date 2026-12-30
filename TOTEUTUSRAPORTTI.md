@@ -28,3 +28,27 @@ GitHub Pages otettiin käyttöön GitHub CLI:llä. Julkaisulähde on main-haaran
 - HTML ja CSS tarkistettiin analytiikan ja ulkoisten resurssien varalta. Selaintestissä sivut eivät tehneet verkkopyyntöjä ulkopuolisille palveluille.
 
 [GitHub-repositorio](https://github.com/NiiloTsasouna/vaarinpaja)
+
+## Vaarin paja 1.0.1 – lintukoulun kuvagalleria
+
+Vaarin lintukoulun esittelysivulle lisättiin neljän kuvan galleria toimitetusta paketista. [Julkaisucommit](https://github.com/NiiloTsasouna/vaarinpaja/commit/5845fac1b997f809a56b2dc9e20fed657d9f64bb) päivittää sivun ja lisää kuvat kansioon assets. Gallerian tyylit ovat esittelysivulla. Tukisähköposti ja etusivun responsiiviset tyylit haettiin GitHubista ennen päivitystä. Muut sivut ja yhteinen tyylitiedosto säilyivät. Commitin tekijän ja commitoijan osoitteet tarkistettiin ennen julkaisua. Molemmat olivat GitHubin noreply-osoitteita.
+
+| Kuva | Julkaistu tiedosto | HTTP |
+| --- | --- | --- |
+| Linturetkelle | [punarinta.webp](https://niilotsasouna.github.io/vaarinpaja/assets/punarinta.webp) | 200 |
+| Oma lintukirja | [kapytikka.webp](https://niilotsasouna.github.io/vaarinpaja/assets/kapytikka.webp) | 200 |
+| Kirjainpaja | [harakka.webp](https://niilotsasouna.github.io/vaarinpaja/assets/harakka.webp) | 200 |
+| Laskumetsä | [laskumetsa.webp](https://niilotsasouna.github.io/vaarinpaja/assets/laskumetsa.webp) | 200 |
+
+Julkaistu esittelysivu ja kuvat vastasivat tavutasolla päivityspakettia. Tarkistuksessa myös muut sivut ja yhteinen tyylitiedosto vastasivat GitHubista haettua versiota.
+
+| Edgessä emuloitu näyttökoko (CSS-pikseliä) | Gallerian sarakkeet | Suurennus ja sulkeminen |
+| --- | --- | --- |
+| Tietokone 1440 × 900 | 2 | Kaikki neljä kuvaa toimivat |
+| iPad pystyssä 820 × 1180 | 2 | Kaikki neljä kuvaa toimivat |
+| iPad vaakasuunnassa 1180 × 820 | 2 | Kaikki neljä kuvaa toimivat |
+| Puhelin 390 × 844 | 1 | Kaikki neljä kuvaa toimivat |
+
+Samat testit tehtiin paikallisesti ja julkaisun jälkeen HTTPS-osoitteessa. Kuvien suurennus avautui hiirellä tai emuloidulla kosketuksella ja sulkeutui Sulje-painikkeella. Lisäksi tarkistettiin sulkeminen kuvaa painamalla ja työpöydän näppäimistökäyttö Enter- ja Esc-näppäimillä.
+
+[Julkaistu Vaarin lintukoulun esittelysivu](https://niilotsasouna.github.io/vaarinpaja/lintukoulu.html)
